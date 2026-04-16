@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>PWA Nevera</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#0f766e" />
+  <style>
+    body { font-family: system-ui; margin: 0; padding: 1rem; background:#f1f5f9; }
+    h1 { font-size: 1.4rem; margin-bottom: .5rem; }
+    .card { background:#fff; padding:1rem; border-radius:.75rem; box-shadow:0 2px 6px rgba(0,0,0,.06); margin-bottom:1rem; }
+    input, button { font-size:1rem; padding:.5rem .75rem; border-radius:.5rem; border:1px solid #cbd5f5; }
+    input { width:100%; margin-bottom:.5rem; }
+    button { background:#0f766e; color:#fff; border:none; cursor:pointer; }
+    button:disabled { background:#94a3b8; cursor:not-allowed; }
+    .pill { display:inline-block; background:#e0f2fe; color:#0369a1; padding:.25rem .6rem; border-radius:999px; margin:.15rem; font-size:.85rem; }
+    .recipe { margin-bottom:.75rem; padding:.5rem .75rem; border-radius:.5rem; background:#f8fafc; }
+    .recipe h3 { margin:.1rem 0 .25rem; font-size:1rem; }
+    .muted { color:#64748b; font-size:.85rem; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>¿Qué tienes en la nevera?</h1>
+    <p class="muted">Escribe hasta 7 ingredientes y te sugerimos platos posibles.</p>
+    <div id="inputs"></div>
+    <button id="add">Añadir ingrediente</button>
+    <button id="suggest">Sugerir platos</button>
+  </div>
+
+  <div class="card">
+    <h2>Ingredientes introducidos</h2>
+    <div id="chips"></div>
+  </div>
+
+  <div class="card">
+    <h2>Platos sugeridos</h2>
+    <div id="results" class="muted">Introduce ingredientes y pulsa “Sugerir platos”.</div>
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("service-worker.js");
+    }
+  </script>
+</body>
+</html>
